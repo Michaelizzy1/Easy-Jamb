@@ -1,0 +1,12 @@
+[
+  {
+    "id": "sample_1",
+    "title": "Sample test",
+    "minutes": 5,
+    "questions": [
+      {"id": "q1", "question": "What is 7 x 8?", "options": ["54", "56", "64", "48"], "answerIndex": 1},
+      {"id": "q2", "question": "Which gas do plants take in?", "options": ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"], "answerIndex": 2},
+      {"id": "q3", "question": "Choose the plural of 'child'.", "options": ["childs", "children", "childes", "childrens"], "answerIndex": 1}
+    ]
+  }
+]

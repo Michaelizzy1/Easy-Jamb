@@ -1,0 +1,145 @@
+{
+  "subject": "biology",
+  "questions": [
+    {
+      "id": "bio_001",
+      "topic": "cell",
+      "year": 2015,
+      "question": "Which organelle is the main site of aerobic respiration?",
+      "options": [
+        "Ribosome",
+        "Mitochondrion",
+        "Nucleus",
+        "Golgi body"
+      ],
+      "answerIndex": 1,
+      "explanation": "Mitochondria release most of the cell's ATP."
+    },
+    {
+      "id": "bio_002",
+      "topic": "nutrition",
+      "year": 2016,
+      "question": "Green plants make food by",
+      "options": [
+        "photosynthesis",
+        "respiration",
+        "transpiration",
+        "digestion"
+      ],
+      "answerIndex": 0,
+      "explanation": "They use light to make glucose."
+    },
+    {
+      "id": "bio_003",
+      "topic": "transport",
+      "year": 2019,
+      "question": "Which blood cells carry oxygen?",
+      "options": [
+        "White blood cells",
+        "Platelets",
+        "Lymphocytes",
+        "Red blood cells"
+      ],
+      "answerIndex": 3,
+      "explanation": "They contain haemoglobin."
+    },
+    {
+      "id": "bio_004",
+      "topic": "genetics",
+      "year": 2020,
+      "question": "The basic unit of heredity is the",
+      "options": [
+        "cell",
+        "tissue",
+        "gene",
+        "enzyme"
+      ],
+      "answerIndex": 2,
+      "explanation": "Genes carry inherited information."
+    },
+    {
+      "id": "bio_005",
+      "topic": "excretion",
+      "year": 2015,
+      "question": "The main excretory organ that forms urine is the",
+      "options": [
+        "liver",
+        "kidney",
+        "lung",
+        "skin"
+      ],
+      "answerIndex": 1,
+      "explanation": "Kidneys filter blood to form urine."
+    },
+    {
+      "id": "bio_006",
+      "topic": "ecology",
+      "year": 2016,
+      "question": "Organisms that make their own food are called",
+      "options": [
+        "producers",
+        "consumers",
+        "decomposers",
+        "parasites"
+      ],
+      "answerIndex": 0,
+      "explanation": "Producers start food chains."
+    },
+    {
+      "id": "bio_007",
+      "topic": "diseases",
+      "year": 2019,
+      "question": "Malaria is transmitted by the female",
+      "options": [
+        "Aedes mosquito",
+        "tsetse fly",
+        "housefly",
+        "Anopheles mosquito"
+      ],
+      "answerIndex": 3,
+      "explanation": "Anopheles carries Plasmodium."
+    },
+    {
+      "id": "bio_008",
+      "topic": "plants",
+      "year": 2020,
+      "question": "Water is absorbed by a plant mainly through its",
+      "options": [
+        "stomata",
+        "flowers",
+        "root hairs",
+        "bark"
+      ],
+      "answerIndex": 2,
+      "explanation": "Root hairs give a large surface area."
+    },
+    {
+      "id": "bio_009",
+      "topic": "enzymes",
+      "year": 2015,
+      "question": "Which enzyme begins starch digestion in the mouth?",
+      "options": [
+        "Pepsin",
+        "Salivary amylase",
+        "Lipase",
+        "Trypsin"
+      ],
+      "answerIndex": 1,
+      "explanation": "Amylase breaks starch into maltose."
+    },
+    {
+      "id": "bio_010",
+      "topic": "classification",
+      "year": 2016,
+      "question": "Which of these animals is a mammal?",
+      "options": [
+        "Bat",
+        "Lizard",
+        "Toad",
+        "Pigeon"
+      ],
+      "answerIndex": 0,
+      "explanation": "Bats have hair and suckle their young."
+    }
+  ]
+}

@@ -1,0 +1,852 @@
+[
+  {
+    "id": "eng_001",
+    "subject": "english",
+    "topic": "comprehension",
+    "year": null,
+    "passage": "Musa rose before dawn each day to water his small vegetable garden. When the rains failed that year, many of his neighbours lost their crops, but his plants survived because he had dug a shallow well months earlier.",
+    "image": null,
+    "question": "Why did Musa's plants survive?",
+    "options": [
+      "It rained only on his farm",
+      "He had dug a well earlier",
+      "His neighbours watered them",
+      "He planted them after the rains"
+    ],
+    "answerIndex": 1,
+    "explanation": "The passage says they survived because of the well."
+  },
+  {
+    "id": "eng_002",
+    "subject": "english",
+    "topic": "comprehension",
+    "year": null,
+    "passage": "Musa rose before dawn each day to water his small vegetable garden. When the rains failed that year, many of his neighbours lost their crops, but his plants survived because he had dug a shallow well months earlier.",
+    "image": null,
+    "question": "The passage suggests that Musa was",
+    "options": [
+      "prepared",
+      "careless",
+      "wealthy",
+      "unfriendly"
+    ],
+    "answerIndex": 0,
+    "explanation": "Digging a well months earlier shows preparation."
+  },
+  {
+    "id": "eng_003",
+    "subject": "english",
+    "topic": "synonyms",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "Choose the word nearest in meaning to 'abundant'.",
+    "options": [
+      "scarce",
+      "costly",
+      "hidden",
+      "plentiful"
+    ],
+    "answerIndex": 3,
+    "explanation": "'Abundant' means present in large amounts."
+  },
+  {
+    "id": "eng_004",
+    "subject": "english",
+    "topic": "antonyms",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "Choose the word opposite in meaning to 'transparent'.",
+    "options": [
+      "clear",
+      "fragile",
+      "opaque",
+      "smooth"
+    ],
+    "answerIndex": 2,
+    "explanation": "Light does not pass through an opaque object."
+  },
+  {
+    "id": "eng_005",
+    "subject": "english",
+    "topic": "concord",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "Neither the teacher nor the students ___ in the hall.",
+    "options": [
+      "was",
+      "were",
+      "is",
+      "has"
+    ],
+    "answerIndex": 1,
+    "explanation": "With 'neither...nor', the verb agrees with the nearer subject."
+  },
+  {
+    "id": "eng_006",
+    "subject": "english",
+    "topic": "concord",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "Each of the boys ___ a textbook.",
+    "options": [
+      "has",
+      "have",
+      "are having",
+      "were having"
+    ],
+    "answerIndex": 0,
+    "explanation": "'Each' takes a singular verb."
+  },
+  {
+    "id": "eng_007",
+    "subject": "english",
+    "topic": "prepositions",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "She has been living here ___ 2020.",
+    "options": [
+      "for",
+      "from",
+      "by",
+      "since"
+    ],
+    "answerIndex": 3,
+    "explanation": "'Since' marks the starting point of a period."
+  },
+  {
+    "id": "eng_008",
+    "subject": "english",
+    "topic": "tenses",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "By the time we arrived, the film ___.",
+    "options": [
+      "has started",
+      "starts",
+      "had started",
+      "is starting"
+    ],
+    "answerIndex": 2,
+    "explanation": "The past perfect shows the earlier of two past actions."
+  },
+  {
+    "id": "eng_009",
+    "subject": "english",
+    "topic": "idioms",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "To 'let the cat out of the bag' means to",
+    "options": [
+      "free an animal",
+      "reveal a secret",
+      "waste money",
+      "start a quarrel"
+    ],
+    "answerIndex": 1,
+    "explanation": "It is an idiom for disclosing a secret."
+  },
+  {
+    "id": "eng_010",
+    "subject": "english",
+    "topic": "spelling",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "Choose the correctly spelt word.",
+    "options": [
+      "accommodation",
+      "accomodation",
+      "acommodation",
+      "acomodation"
+    ],
+    "answerIndex": 0,
+    "explanation": "It has a double 'c' and a double 'm'."
+  },
+  {
+    "id": "mat_001",
+    "subject": "mathematics",
+    "topic": "algebra",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "Solve 3x - 7 = 11.",
+    "options": [
+      "4",
+      "6",
+      "5",
+      "18"
+    ],
+    "answerIndex": 1,
+    "explanation": "3x = 18, so x = 6."
+  },
+  {
+    "id": "mat_002",
+    "subject": "mathematics",
+    "topic": "quadratics",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "Find the roots of x² - 5x + 6 = 0.",
+    "options": [
+      "2 and 3",
+      "-2 and -3",
+      "1 and 6",
+      "-1 and 6"
+    ],
+    "answerIndex": 0,
+    "explanation": "(x - 2)(x - 3) = 0."
+  },
+  {
+    "id": "mat_003",
+    "subject": "mathematics",
+    "topic": "indices",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "Evaluate 2³ × 2².",
+    "options": [
+      "12",
+      "64",
+      "24",
+      "32"
+    ],
+    "answerIndex": 3,
+    "explanation": "2^(3+2) = 2^5 = 32."
+  },
+  {
+    "id": "mat_004",
+    "subject": "mathematics",
+    "topic": "logarithms",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "Evaluate log₁₀ 1000.",
+    "options": [
+      "2",
+      "10",
+      "3",
+      "100"
+    ],
+    "answerIndex": 2,
+    "explanation": "10³ = 1000."
+  },
+  {
+    "id": "mat_005",
+    "subject": "mathematics",
+    "topic": "percentages",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "What is 15% of 200?",
+    "options": [
+      "15",
+      "30",
+      "35",
+      "3000"
+    ],
+    "answerIndex": 1,
+    "explanation": "0.15 × 200 = 30."
+  },
+  {
+    "id": "mat_006",
+    "subject": "mathematics",
+    "topic": "geometry",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "The sum of the interior angles of a hexagon is",
+    "options": [
+      "720°",
+      "360°",
+      "540°",
+      "900°"
+    ],
+    "answerIndex": 0,
+    "explanation": "(6 - 2) × 180° = 720°."
+  },
+  {
+    "id": "mat_007",
+    "subject": "mathematics",
+    "topic": "mensuration",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "Find the area of a circle of radius 7 cm (π = 22/7).",
+    "options": [
+      "44 cm²",
+      "49 cm²",
+      "308 cm²",
+      "154 cm²"
+    ],
+    "answerIndex": 3,
+    "explanation": "22/7 × 7 × 7 = 154."
+  },
+  {
+    "id": "mat_008",
+    "subject": "mathematics",
+    "topic": "statistics",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "Find the mean of 4, 8, 6, 10 and 12.",
+    "options": [
+      "6",
+      "10",
+      "8",
+      "40"
+    ],
+    "answerIndex": 2,
+    "explanation": "40 ÷ 5 = 8."
+  },
+  {
+    "id": "mat_009",
+    "subject": "mathematics",
+    "topic": "probability",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "A fair die is thrown once. What is the probability of an even number?",
+    "options": [
+      "1/3",
+      "1/2",
+      "1/6",
+      "2/3"
+    ],
+    "answerIndex": 1,
+    "explanation": "Three of the six outcomes are even."
+  },
+  {
+    "id": "mat_010",
+    "subject": "mathematics",
+    "topic": "calculus",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "Differentiate y = 3x² with respect to x.",
+    "options": [
+      "6x",
+      "3x",
+      "6x²",
+      "x³"
+    ],
+    "answerIndex": 0,
+    "explanation": "dy/dx = 2 × 3x = 6x."
+  },
+  {
+    "id": "phy_001",
+    "subject": "physics",
+    "topic": "units",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "The SI unit of force is the",
+    "options": [
+      "joule",
+      "newton",
+      "watt",
+      "pascal"
+    ],
+    "answerIndex": 1,
+    "explanation": "Force is measured in newtons."
+  },
+  {
+    "id": "phy_002",
+    "subject": "physics",
+    "topic": "motion",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "A car covers 100 m in 5 s. Its average speed is",
+    "options": [
+      "20 m/s",
+      "500 m/s",
+      "95 m/s",
+      "0.05 m/s"
+    ],
+    "answerIndex": 0,
+    "explanation": "100 ÷ 5 = 20."
+  },
+  {
+    "id": "phy_003",
+    "subject": "physics",
+    "topic": "vectors",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "Which of these is a vector quantity?",
+    "options": [
+      "Mass",
+      "Speed",
+      "Temperature",
+      "Velocity"
+    ],
+    "answerIndex": 3,
+    "explanation": "Velocity has magnitude and direction."
+  },
+  {
+    "id": "phy_004",
+    "subject": "physics",
+    "topic": "dynamics",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "What force gives a 5 kg mass an acceleration of 2 m/s²?",
+    "options": [
+      "2.5 N",
+      "7 N",
+      "10 N",
+      "3 N"
+    ],
+    "answerIndex": 2,
+    "explanation": "F = ma = 5 × 2."
+  },
+  {
+    "id": "phy_005",
+    "subject": "physics",
+    "topic": "energy",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "The kinetic energy of a 2 kg body moving at 3 m/s is",
+    "options": [
+      "6 J",
+      "9 J",
+      "18 J",
+      "3 J"
+    ],
+    "answerIndex": 1,
+    "explanation": "½ × 2 × 3² = 9."
+  },
+  {
+    "id": "phy_006",
+    "subject": "physics",
+    "topic": "electricity",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "A 12 V supply is connected across a 4 Ω resistor. The current is",
+    "options": [
+      "3 A",
+      "48 A",
+      "8 A",
+      "0.33 A"
+    ],
+    "answerIndex": 0,
+    "explanation": "I = V/R = 12/4."
+  },
+  {
+    "id": "phy_007",
+    "subject": "physics",
+    "topic": "waves",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "Which wave cannot travel through a vacuum?",
+    "options": [
+      "Light",
+      "Radio",
+      "X-rays",
+      "Sound"
+    ],
+    "answerIndex": 3,
+    "explanation": "Sound needs a material medium."
+  },
+  {
+    "id": "phy_008",
+    "subject": "physics",
+    "topic": "optics",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "The image formed by a plane mirror is",
+    "options": [
+      "real and inverted",
+      "real and upright",
+      "virtual and upright",
+      "virtual and inverted"
+    ],
+    "answerIndex": 2,
+    "explanation": "It cannot be caught on a screen and is upright."
+  },
+  {
+    "id": "phy_009",
+    "subject": "physics",
+    "topic": "heat",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "0 °C on the Kelvin scale is approximately",
+    "options": [
+      "0 K",
+      "273 K",
+      "100 K",
+      "373 K"
+    ],
+    "answerIndex": 1,
+    "explanation": "K = °C + 273."
+  },
+  {
+    "id": "phy_010",
+    "subject": "physics",
+    "topic": "pressure",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "Pressure is defined as",
+    "options": [
+      "force per unit area",
+      "force times area",
+      "mass per unit volume",
+      "work per unit time"
+    ],
+    "answerIndex": 0,
+    "explanation": "P = F/A."
+  },
+  {
+    "id": "che_001",
+    "subject": "chemistry",
+    "topic": "atomic_structure",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "The atomic number of an element is its number of",
+    "options": [
+      "neutrons",
+      "protons",
+      "nucleons",
+      "isotopes"
+    ],
+    "answerIndex": 1,
+    "explanation": "Atomic number counts protons."
+  },
+  {
+    "id": "che_002",
+    "subject": "chemistry",
+    "topic": "symbols",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "The chemical symbol for sodium is",
+    "options": [
+      "Na",
+      "So",
+      "S",
+      "Sd"
+    ],
+    "answerIndex": 0,
+    "explanation": "Na comes from the Latin natrium."
+  },
+  {
+    "id": "che_003",
+    "subject": "chemistry",
+    "topic": "acids_bases",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "The pH of a neutral solution at 25 °C is",
+    "options": [
+      "0",
+      "1",
+      "14",
+      "7"
+    ],
+    "answerIndex": 3,
+    "explanation": "pH 7 is neutral."
+  },
+  {
+    "id": "che_004",
+    "subject": "chemistry",
+    "topic": "bonding",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "The bond in sodium chloride is mainly",
+    "options": [
+      "covalent",
+      "metallic",
+      "ionic",
+      "hydrogen"
+    ],
+    "answerIndex": 2,
+    "explanation": "An electron is transferred from Na to Cl."
+  },
+  {
+    "id": "che_005",
+    "subject": "chemistry",
+    "topic": "gases",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "The most abundant gas in dry air is",
+    "options": [
+      "oxygen",
+      "nitrogen",
+      "argon",
+      "carbon dioxide"
+    ],
+    "answerIndex": 1,
+    "explanation": "Nitrogen makes up about 78%."
+  },
+  {
+    "id": "che_006",
+    "subject": "chemistry",
+    "topic": "mole_concept",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "The molar mass of water (H = 1, O = 16) is",
+    "options": [
+      "18 g/mol",
+      "17 g/mol",
+      "16 g/mol",
+      "20 g/mol"
+    ],
+    "answerIndex": 0,
+    "explanation": "2(1) + 16 = 18."
+  },
+  {
+    "id": "che_007",
+    "subject": "chemistry",
+    "topic": "separation",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "Which method best separates salt from salt solution?",
+    "options": [
+      "Filtration",
+      "Decantation",
+      "Magnetisation",
+      "Evaporation"
+    ],
+    "answerIndex": 3,
+    "explanation": "Water evaporates and leaves the salt."
+  },
+  {
+    "id": "che_008",
+    "subject": "chemistry",
+    "topic": "redox",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "Oxidation can be defined as",
+    "options": [
+      "gain of electrons",
+      "gain of hydrogen",
+      "loss of electrons",
+      "loss of protons"
+    ],
+    "answerIndex": 2,
+    "explanation": "Oxidation is loss, reduction is gain."
+  },
+  {
+    "id": "che_009",
+    "subject": "chemistry",
+    "topic": "organic",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "The simplest alkane is",
+    "options": [
+      "ethane",
+      "methane",
+      "ethene",
+      "propane"
+    ],
+    "answerIndex": 1,
+    "explanation": "Methane, CH₄, has one carbon atom."
+  },
+  {
+    "id": "che_010",
+    "subject": "chemistry",
+    "topic": "periodic_table",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "Elements in Group 0 are known as",
+    "options": [
+      "noble gases",
+      "halogens",
+      "alkali metals",
+      "transition metals"
+    ],
+    "answerIndex": 0,
+    "explanation": "Group 0 holds the noble gases."
+  },
+  {
+    "id": "bio_001",
+    "subject": "biology",
+    "topic": "cell",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "Which organelle is the main site of aerobic respiration?",
+    "options": [
+      "Ribosome",
+      "Mitochondrion",
+      "Nucleus",
+      "Golgi body"
+    ],
+    "answerIndex": 1,
+    "explanation": "Mitochondria release most of the cell's ATP."
+  },
+  {
+    "id": "bio_002",
+    "subject": "biology",
+    "topic": "nutrition",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "Green plants make food by",
+    "options": [
+      "photosynthesis",
+      "respiration",
+      "transpiration",
+      "digestion"
+    ],
+    "answerIndex": 0,
+    "explanation": "They use light to make glucose."
+  },
+  {
+    "id": "bio_003",
+    "subject": "biology",
+    "topic": "transport",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "Which blood cells carry oxygen?",
+    "options": [
+      "White blood cells",
+      "Platelets",
+      "Lymphocytes",
+      "Red blood cells"
+    ],
+    "answerIndex": 3,
+    "explanation": "They contain haemoglobin."
+  },
+  {
+    "id": "bio_004",
+    "subject": "biology",
+    "topic": "genetics",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "The basic unit of heredity is the",
+    "options": [
+      "cell",
+      "tissue",
+      "gene",
+      "enzyme"
+    ],
+    "answerIndex": 2,
+    "explanation": "Genes carry inherited information."
+  },
+  {
+    "id": "bio_005",
+    "subject": "biology",
+    "topic": "excretion",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "The main excretory organ that forms urine is the",
+    "options": [
+      "liver",
+      "kidney",
+      "lung",
+      "skin"
+    ],
+    "answerIndex": 1,
+    "explanation": "Kidneys filter blood to form urine."
+  },
+  {
+    "id": "bio_006",
+    "subject": "biology",
+    "topic": "ecology",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "Organisms that make their own food are called",
+    "options": [
+      "producers",
+      "consumers",
+      "decomposers",
+      "parasites"
+    ],
+    "answerIndex": 0,
+    "explanation": "Producers start food chains."
+  },
+  {
+    "id": "bio_007",
+    "subject": "biology",
+    "topic": "diseases",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "Malaria is transmitted by the female",
+    "options": [
+      "Aedes mosquito",
+      "tsetse fly",
+      "housefly",
+      "Anopheles mosquito"
+    ],
+    "answerIndex": 3,
+    "explanation": "Anopheles carries Plasmodium."
+  },
+  {
+    "id": "bio_008",
+    "subject": "biology",
+    "topic": "plants",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "Water is absorbed by a plant mainly through its",
+    "options": [
+      "stomata",
+      "flowers",
+      "root hairs",
+      "bark"
+    ],
+    "answerIndex": 2,
+    "explanation": "Root hairs give a large surface area."
+  },
+  {
+    "id": "bio_009",
+    "subject": "biology",
+    "topic": "enzymes",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "Which enzyme begins starch digestion in the mouth?",
+    "options": [
+      "Pepsin",
+      "Salivary amylase",
+      "Lipase",
+      "Trypsin"
+    ],
+    "answerIndex": 1,
+    "explanation": "Amylase breaks starch into maltose."
+  },
+  {
+    "id": "bio_010",
+    "subject": "biology",
+    "topic": "classification",
+    "year": null,
+    "passage": null,
+    "image": null,
+    "question": "Which of these animals is a mammal?",
+    "options": [
+      "Bat",
+      "Lizard",
+      "Toad",
+      "Pigeon"
+    ],
+    "answerIndex": 0,
+    "explanation": "Bats have hair and suckle their young."
+  }
+]

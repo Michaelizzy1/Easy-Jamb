@@ -1,0 +1,80 @@
+import 'package:drift/drift.dart';
+
+import '../../core/access/access_service.dart';
+import '../database/app_database.dart';
+
+class QuestionRepository {
+  QuestionRepository(this.db);
+
+  final AppDatabase db;
+
+  /// Random questions for practice. A null topic or year means "all".
+  Future<List<Question>> practice({
+    required String subject,
+    String? topic,
+    int? year,
+    int limit = 20,
+    bool premium = false,
+  }) {
+    final query = db.select(db.questions)
+      ..where((q) => q.subject.equals(subject) & q.id.isNotIn(removedIds));
+    if (!premium) {
+      query.where((q) => q.year.isNull() | q.year.isIn(freeYears));
+    }
+    if (topic != null) query.where((q) => q.topic.equals(topic));
+    if (year != null) query.where((q) => q.year.equals(year));
+    query
+      ..orderBy([(q) => OrderingTerm.random()])
+      ..limit(limit);
+    return query.get();
+  }
+
+  /// English plus the chosen subjects, grouped by subject.
+  Future<List<Question>> mockExam(
+    List<String> others, {
+    int englishCount = 60,
+    int otherCount = 40,
+    bool premium = false,
+  }) async {
+    final paper = await practice(subject: 'english', limit: englishCount, premium: premium);
+    for (final subject in others) {
+      paper.addAll(await practice(subject: subject, limit: otherCount, premium: premium));
+    }
+    return paper;
+  }
+
+  /// Fetches questions in the order given, e.g. to resume an attempt.
+  Future<List<Question>> byIds(List<String> ids) async {
+    final found =
+        await (db.select(db.questions)..where((q) => q.id.isIn(ids))).get();
+    final byId = {for (final q in found) q.id: q};
+    return [
+      for (final id in ids)
+        if (byId[id] != null) byId[id]!,
+    ];
+  }
+
+  Future<List<String>> topics(String subject) async {
+    final column = db.questions.topic;
+    final query = db.selectOnly(db.questions, distinct: true)
+      ..addColumns([column])
+      ..where(db.questions.subject.equals(subject) &
+          db.questions.id.isNotIn(removedIds))
+      ..orderBy([OrderingTerm.asc(column)]);
+    final rows = await query.get();
+    return rows.map((row) => row.read(column)!).toList();
+  }
+
+  /// Newest first. Empty if no question in the subject has a year.
+  Future<List<int>> years(String subject) async {
+    final column = db.questions.year;
+    final query = db.selectOnly(db.questions, distinct: true)
+      ..addColumns([column])
+      ..where(db.questions.subject.equals(subject) &
+          column.isNotNull() &
+          db.questions.id.isNotIn(removedIds))
+      ..orderBy([OrderingTerm.desc(column)]);
+    final rows = await query.get();
+    return rows.map((row) => row.read(column)!).toList();
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "name": "Local server", "request": "launch", "type": "dart",
+      "toolArgs": ["--dart-define-from-file=config/local.json"] },
+    { "name": "Live server", "request": "launch", "type": "dart",
+      "toolArgs": ["--dart-define-from-file=config/production.json"] }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "subject": "physics",
+  "questions": [
+    {
+      "id": "phy_001",
+      "topic": "units",
+      "year": 2015,
+      "question": "The SI unit of force is the",
+      "options": [
+        "joule",
+        "newton",
+        "watt",
+        "pascal"
+      ],
+      "answerIndex": 1,
+      "explanation": "Force is measured in newtons."
+    },
+    {
+      "id": "phy_002",
+      "topic": "motion",
+      "year": 2016,
+      "question": "A car covers 100 m in 5 s. Its average speed is",
+      "options": [
+        "20 m/s",
+        "500 m/s",
+        "95 m/s",
+        "0.05 m/s"
+      ],
+      "answerIndex": 0,
+      "explanation": "100 ÷ 5 = 20."
+    },
+    {
+      "id": "phy_003",
+      "topic": "vectors",
+      "year": 2019,
+      "question": "Which of these is a vector quantity?",
+      "options": [
+        "Mass",
+        "Speed",
+        "Temperature",
+        "Velocity"
+      ],
+      "answerIndex": 3,
+      "explanation": "Velocity has magnitude and direction."
+    },
+    {
+      "id": "phy_004",
+      "topic": "dynamics",
+      "year": 2020,
+      "question": "What force gives a 5 kg mass an acceleration of 2 m/s²?",
+      "options": [
+        "2.5 N",
+        "7 N",
+        "10 N",
+        "3 N"
+      ],
+      "answerIndex": 2,
+      "explanation": "F = ma = 5 × 2."
+    },
+    {
+      "id": "phy_005",
+      "topic": "energy",
+      "year": 2015,
+      "question": "The kinetic energy of a 2 kg body moving at 3 m/s is",
+      "options": [
+        "6 J",
+        "9 J",
+        "18 J",
+        "3 J"
+      ],
+      "answerIndex": 1,
+      "explanation": "½ × 2 × 3² = 9."
+    },
+    {
+      "id": "phy_006",
+      "topic": "electricity",
+      "year": 2016,
+      "question": "A 12 V supply is connected across a 4 Ω resistor. The current is",
+      "options": [
+        "3 A",
+        "48 A",
+        "8 A",
+        "0.33 A"
+      ],
+      "answerIndex": 0,
+      "explanation": "I = V/R = 12/4."
+    },
+    {
+      "id": "phy_007",
+      "topic": "waves",
+      "year": 2019,
+      "question": "Which wave cannot travel through a vacuum?",
+      "options": [
+        "Light",
+        "Radio",
+        "X-rays",
+        "Sound"
+      ],
+      "answerIndex": 3,
+      "explanation": "Sound needs a material medium."
+    },
+    {
+      "id": "phy_008",
+      "topic": "optics",
+      "year": 2020,
+      "question": "The image formed by a plane mirror is",
+      "options": [
+        "real and inverted",
+        "real and upright",
+        "virtual and upright",
+        "virtual and inverted"
+      ],
+      "answerIndex": 2,
+      "explanation": "It cannot be caught on a screen and is upright."
+    },
+    {
+      "id": "phy_009",
+      "topic": "heat",
+      "year": 2015,
+      "question": "0 °C on the Kelvin scale is approximately",
+      "options": [
+        "0 K",
+        "273 K",
+        "100 K",
+        "373 K"
+      ],
+      "answerIndex": 1,
+      "explanation": "K = °C + 273."
+    },
+    {
+      "id": "phy_010",
+      "topic": "pressure",
+      "year": 2016,
+      "question": "Pressure is defined as",
+      "options": [
+        "force per unit area",
+        "force times area",
+        "mass per unit volume",
+        "work per unit time"
+      ],
+      "answerIndex": 0,
+      "explanation": "P = F/A."
+    }
+  ]
+}

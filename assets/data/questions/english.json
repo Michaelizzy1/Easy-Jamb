@@ -1,0 +1,150 @@
+{
+  "subject": "english",
+  "passages": {
+    "english_p1": "Musa rose before dawn each day to water his small vegetable garden. When the rains failed that year, many of his neighbours lost their crops, but his plants survived because he had dug a shallow well months earlier."
+  },
+  "questions": [
+    {
+      "id": "eng_001",
+      "topic": "comprehension",
+      "year": 2015,
+      "passage": "english_p1",
+      "question": "Why did Musa's plants survive?",
+      "options": [
+        "It rained only on his farm",
+        "He had dug a well earlier",
+        "His neighbours watered them",
+        "He planted them after the rains"
+      ],
+      "answerIndex": 1,
+      "explanation": "The passage says they survived because of the well."
+    },
+    {
+      "id": "eng_002",
+      "topic": "comprehension",
+      "year": 2016,
+      "passage": "english_p1",
+      "question": "The passage suggests that Musa was",
+      "options": [
+        "prepared",
+        "careless",
+        "wealthy",
+        "unfriendly"
+      ],
+      "answerIndex": 0,
+      "explanation": "Digging a well months earlier shows preparation."
+    },
+    {
+      "id": "eng_003",
+      "topic": "synonyms",
+      "year": 2019,
+      "question": "Choose the word nearest in meaning to 'abundant'.",
+      "options": [
+        "scarce",
+        "costly",
+        "hidden",
+        "plentiful"
+      ],
+      "answerIndex": 3,
+      "explanation": "'Abundant' means present in large amounts."
+    },
+    {
+      "id": "eng_004",
+      "topic": "antonyms",
+      "year": 2020,
+      "question": "Choose the word opposite in meaning to 'transparent'.",
+      "options": [
+        "clear",
+        "fragile",
+        "opaque",
+        "smooth"
+      ],
+      "answerIndex": 2,
+      "explanation": "Light does not pass through an opaque object."
+    },
+    {
+      "id": "eng_005",
+      "topic": "concord",
+      "year": 2015,
+      "question": "Neither the teacher nor the students ___ in the hall.",
+      "options": [
+        "was",
+        "were",
+        "is",
+        "has"
+      ],
+      "answerIndex": 1,
+      "explanation": "With 'neither...nor', the verb agrees with the nearer subject."
+    },
+    {
+      "id": "eng_006",
+      "topic": "concord",
+      "year": 2016,
+      "question": "Each of the boys ___ a textbook.",
+      "options": [
+        "has",
+        "have",
+        "are having",
+        "were having"
+      ],
+      "answerIndex": 0,
+      "explanation": "'Each' takes a singular verb."
+    },
+    {
+      "id": "eng_007",
+      "topic": "prepositions",
+      "year": 2019,
+      "question": "She has been living here ___ 2020.",
+      "options": [
+        "for",
+        "from",
+        "by",
+        "since"
+      ],
+      "answerIndex": 3,
+      "explanation": "'Since' marks the starting point of a period."
+    },
+    {
+      "id": "eng_008",
+      "topic": "tenses",
+      "year": 2020,
+      "question": "By the time we arrived, the film ___.",
+      "options": [
+        "has started",
+        "starts",
+        "had started",
+        "is starting"
+      ],
+      "answerIndex": 2,
+      "explanation": "The past perfect shows the earlier of two past actions."
+    },
+    {
+      "id": "eng_009",
+      "topic": "idioms",
+      "year": 2015,
+      "question": "To 'let the cat out of the bag' means to",
+      "options": [
+        "free an animal",
+        "reveal a secret",
+        "waste money",
+        "start a quarrel"
+      ],
+      "answerIndex": 1,
+      "explanation": "It is an idiom for disclosing a secret."
+    },
+    {
+      "id": "eng_010",
+      "topic": "spelling",
+      "year": 2016,
+      "question": "Choose the correctly spelt word.",
+      "options": [
+        "accommodation",
+        "accomodation",
+        "acommodation",
+        "acomodation"
+      ],
+      "answerIndex": 0,
+      "explanation": "It has a double 'c' and a double 'm'."
+    }
+  ]
+}

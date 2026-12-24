@@ -1,0 +1,145 @@
+{
+  "subject": "chemistry",
+  "questions": [
+    {
+      "id": "che_001",
+      "topic": "atomic_structure",
+      "year": 2015,
+      "question": "The atomic number of an element is its number of",
+      "options": [
+        "neutrons",
+        "protons",
+        "nucleons",
+        "isotopes"
+      ],
+      "answerIndex": 1,
+      "explanation": "Atomic number counts protons."
+    },
+    {
+      "id": "che_002",
+      "topic": "symbols",
+      "year": 2016,
+      "question": "The chemical symbol for sodium is",
+      "options": [
+        "Na",
+        "So",
+        "S",
+        "Sd"
+      ],
+      "answerIndex": 0,
+      "explanation": "Na comes from the Latin natrium."
+    },
+    {
+      "id": "che_003",
+      "topic": "acids_bases",
+      "year": 2019,
+      "question": "The pH of a neutral solution at 25 °C is",
+      "options": [
+        "0",
+        "1",
+        "14",
+        "7"
+      ],
+      "answerIndex": 3,
+      "explanation": "pH 7 is neutral."
+    },
+    {
+      "id": "che_004",
+      "topic": "bonding",
+      "year": 2020,
+      "question": "The bond in sodium chloride is mainly",
+      "options": [
+        "covalent",
+        "metallic",
+        "ionic",
+        "hydrogen"
+      ],
+      "answerIndex": 2,
+      "explanation": "An electron is transferred from Na to Cl."
+    },
+    {
+      "id": "che_005",
+      "topic": "gases",
+      "year": 2015,
+      "question": "The most abundant gas in dry air is",
+      "options": [
+        "oxygen",
+        "nitrogen",
+        "argon",
+        "carbon dioxide"
+      ],
+      "answerIndex": 1,
+      "explanation": "Nitrogen makes up about 78%."
+    },
+    {
+      "id": "che_006",
+      "topic": "mole_concept",
+      "year": 2016,
+      "question": "The molar mass of water (H = 1, O = 16) is",
+      "options": [
+        "18 g/mol",
+        "17 g/mol",
+        "16 g/mol",
+        "20 g/mol"
+      ],
+      "answerIndex": 0,
+      "explanation": "2(1) + 16 = 18."
+    },
+    {
+      "id": "che_007",
+      "topic": "separation",
+      "year": 2019,
+      "question": "Which method best separates salt from salt solution?",
+      "options": [
+        "Filtration",
+        "Decantation",
+        "Magnetisation",
+        "Evaporation"
+      ],
+      "answerIndex": 3,
+      "explanation": "Water evaporates and leaves the salt."
+    },
+    {
+      "id": "che_008",
+      "topic": "redox",
+      "year": 2020,
+      "question": "Oxidation can be defined as",
+      "options": [
+        "gain of electrons",
+        "gain of hydrogen",
+        "loss of electrons",
+        "loss of protons"
+      ],
+      "answerIndex": 2,
+      "explanation": "Oxidation is loss, reduction is gain."
+    },
+    {
+      "id": "che_009",
+      "topic": "organic",
+      "year": 2015,
+      "question": "The simplest alkane is",
+      "options": [
+        "ethane",
+        "methane",
+        "ethene",
+        "propane"
+      ],
+      "answerIndex": 1,
+      "explanation": "Methane, CH₄, has one carbon atom."
+    },
+    {
+      "id": "che_010",
+      "topic": "periodic_table",
+      "year": 2016,
+      "question": "Elements in Group 0 are known as",
+      "options": [
+        "noble gases",
+        "halogens",
+        "alkali metals",
+        "transition metals"
+      ],
+      "answerIndex": 0,
+      "explanation": "Group 0 holds the noble gases."
+    }
+  ]
+}
