@@ -29,7 +29,7 @@ class AttemptRepository {
   final AppDatabase db;
 
   Future<int> create({
-    required String mode, // 'mock' or 'practice'
+    required String mode, // 'mock', 'practice' or 'mistakes'
     String? subject,
     required List<Question> questions,
     DateTime? endsAt,
@@ -105,7 +105,8 @@ class AttemptRepository {
 
   Future<List<AttemptSummary>> history({int limit = 20}) async {
     final attempts = await (db.select(db.attempts)
-          ..where((a) => a.finishedAt.isNotNull())
+          ..where((a) =>
+              a.finishedAt.isNotNull() & a.mode.equals('mistakes').not())
           ..orderBy([(a) => OrderingTerm.desc(a.id)])
           ..limit(limit))
         .get();

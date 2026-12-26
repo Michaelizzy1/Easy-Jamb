@@ -74,7 +74,7 @@ class ProgressPanel extends StatelessWidget {
         },
       ),
       _box(p, [
-        const Text('Average JAMB score',
+        const Text('Average score',
             style: TextStyle(fontWeight: FontWeight.bold)),
         if (average == null)
           Text('Finish a mock exam to see your average.', style: note)

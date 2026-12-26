@@ -90,7 +90,7 @@ class _ExamScreenState extends ConsumerState<ExamScreen> {
         if (!mounted) return;
         endsAt = null;
         id = await attempts.create(
-            mode: 'practice',
+            mode: 'mistakes', // corrections are not scored in History
             subject: paper.first.subject,
             questions: paper);
       } else if (setup != null) {
@@ -144,7 +144,7 @@ class _ExamScreenState extends ConsumerState<ExamScreen> {
         }
         id = resumeId;
         endsAt = saved.attempt.endsAt;
-        _practice = saved.attempt.mode == 'practice';
+        _practice = saved.attempt.mode != 'mock';
         picks = saved.picks;
         startIndex = saved.attempt.currentIndex;
       }

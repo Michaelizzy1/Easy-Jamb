@@ -7,7 +7,6 @@ import '../../core/theme/theme.dart';
 import '../../data/providers.dart';
 import '../../data/repositories/attempt_repository.dart';
 import '../home/app_tabs.dart';
-import '../subjects/subject_store.dart';
 import 'progress_panel.dart';
 
 void openHistory(BuildContext context) => goToTab(context, 3);
@@ -58,36 +57,9 @@ class _HistoryState extends ConsumerState<HistoryScreen> {
               const SizedBox(height: 16),
             ],
             if (list.isNotEmpty) ProgressPanel(list),
-            for (final a in list) _card(p, a),
           ]);
         },
       ),
-    );
-  }
-
-  Widget _card(Palette p, AttemptSummary a) {
-    final mock = a.attempt.mode == 'mock';
-    final date = a.attempt.finishedAt!;
-    final subject = subjectNames[a.attempt.subject] ?? 'English';
-    return Container(
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: p.card,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: p.line),
-      ),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text(mock ? 'Mock exam' : '$subject practice',
-            style: const TextStyle(fontWeight: FontWeight.bold)),
-        Text(
-            '${date.day}/${date.month}/${date.year} · '
-            '${mock ? '${a.mockScore}/400' : '${a.percent}%'}',
-            style: TextStyle(color: p.mute, fontSize: 13)),
-        const SizedBox(height: 8),
-        LinearProgressIndicator(
-            value: a.percent / 100, color: red, backgroundColor: p.tint),
-      ]),
     );
   }
 }

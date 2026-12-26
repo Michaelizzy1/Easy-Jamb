@@ -89,7 +89,7 @@ class _ContinuePanelState extends ConsumerState<ContinuePanel> {
                         Text(
                             over
                                 ? 'Time is up. Tap to see your score'
-                                : '${a.mode == 'practice' ? 'Practice' : 'Mock exam'}, '
+                                : '${a.mode == 'mock' ? 'Mock exam' : 'Practice'}, '
                                     'question ${a.currentIndex + 1}',
                             style: TextStyle(
                                 color: Palette.of(context).mute, fontSize: 13)),
