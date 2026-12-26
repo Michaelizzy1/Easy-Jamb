@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/theme.dart';
 import '../../data/repositories/attempt_repository.dart';
+import '../premium/premium_screen.dart';
 
 /// A mock is scored out of 400, practice as a percentage.
 double _percent(AttemptSummary a) =>
@@ -44,12 +45,45 @@ class ProgressPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = Palette.of(context);
     final ready = readiness(list);
-    final mocks = list.where((a) => a.attempt.mode == 'mock').length;
+    final scores = list
+        .where((a) => a.attempt.mode == 'mock')
+        .map((a) => a.mockScore)
+        .toList();
+    final mocks = scores.length;
+    final average = mocks == 0
+        ? null
+        : (scores.reduce((a, b) => a + b) / mocks).round();
     // Oldest on the left.
     final points = list.take(15).map(_percent).toList().reversed.toList();
     final note = TextStyle(color: p.mute, fontSize: 13);
 
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      FutureBuilder<bool>(
+        future: isPremium(),
+        builder: (context, snapshot) {
+          if (snapshot.data != false) return const SizedBox.shrink();
+          return _box(p, const [
+            Text('Free version: limited score',
+                style: TextStyle(
+                    color: Colors.red, fontWeight: FontWeight.bold)),
+            Text(
+                'Your mocks use only free questions, not all the years, so '
+                'these scores are not a fair measure of your readiness. '
+                'Activate premium to practise with all available years.'),
+          ]);
+        },
+      ),
+      _box(p, [
+        const Text('Average JAMB score',
+            style: TextStyle(fontWeight: FontWeight.bold)),
+        if (average == null)
+          Text('Finish a mock exam to see your average.', style: note)
+        else ...[
+          Text('$average/400', style: serif(40, p.accent)),
+          Text('From $mocks mock ${mocks == 1 ? 'exam' : 'exams'} in this app.',
+              style: note),
+        ],
+      ]),
       _box(p, [
         const Text('JAMB readiness',
             style: TextStyle(fontWeight: FontWeight.bold)),

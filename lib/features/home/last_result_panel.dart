@@ -40,8 +40,8 @@ class _LastResultPanelState extends ConsumerState<LastResultPanel> {
           return Panel(
             name: 'Results',
             onTap: () => openHistory(context),
-            color: const Color(0xFF1B1415),
-            border: const Color(0xFF3A2A2C),
+            color: const Color(0xFF141B16),
+            border: const Color(0xFF2A3A30),
             child: Row(children: [
               Expanded(
                 child: Column(
@@ -55,7 +55,7 @@ class _LastResultPanelState extends ConsumerState<LastResultPanel> {
                               ? 'No result yet'
                               : '${date.day}/${date.month}/${date.year}',
                           style: const TextStyle(
-                              color: Color(0xFFC3B8B0), fontSize: 13)),
+                              color: Color(0xFFB0C3B7), fontSize: 13)),
                     ]),
               ),
               if (last != null)

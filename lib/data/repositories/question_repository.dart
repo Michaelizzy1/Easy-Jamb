@@ -43,6 +43,37 @@ class QuestionRepository {
     return paper;
   }
 
+  /// Questions whose latest answer, in a finished attempt, was wrong.
+  Stream<List<Question>> mistakes({bool premium = false}) {
+    final query = db.select(db.attemptAnswers).join([
+      innerJoin(db.attempts,
+          db.attempts.id.equalsExp(db.attemptAnswers.attemptId)),
+      innerJoin(db.questions,
+          db.questions.id.equalsExp(db.attemptAnswers.questionId)),
+    ])
+      ..where(db.attempts.finishedAt.isNotNull() &
+          db.attemptAnswers.pickedIndex.isNotNull())
+      ..orderBy([OrderingTerm.asc(db.attempts.id)]);
+    return query.watch().map((rows) {
+      final wrong = <String, Question>{};
+      for (final row in rows) {
+        final q = row.readTable(db.questions);
+        // A later right answer takes the question off the list.
+        if (row.readTable(db.attemptAnswers).pickedIndex == q.answerIndex) {
+          wrong.remove(q.id);
+        } else {
+          wrong[q.id] = q;
+        }
+      }
+      return [
+        for (final q in wrong.values)
+          if (!removedIds.contains(q.id) &&
+              (premium || q.year == null || freeYears.contains(q.year)))
+            q,
+      ];
+    });
+  }
+
   /// Fetches questions in the order given, e.g. to resume an attempt.
   Future<List<Question>> byIds(List<String> ids) async {
     final found =

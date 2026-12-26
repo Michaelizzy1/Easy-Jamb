@@ -14,6 +14,7 @@ import '../premium/premium_screen.dart';
 import '../practice/practice_setup_screen.dart';
 import '../subjects/my_subjects_button.dart';
 import '../tests/tests_screen.dart';
+import 'app_tabs.dart';
 import 'last_result_panel.dart';
 
 class Panel extends StatelessWidget {
@@ -306,23 +307,7 @@ class HomeScreen extends StatelessWidget {
           ),
         ),
       ),
-      bottomNavigationBar: Builder(
-        builder: (c) => NavigationBar(
-          backgroundColor: p.card,
-          indicatorColor: Colors.transparent,
-          selectedIndex: 0,
-          onDestinationSelected: (i) {
-            if (i == 1) pickSubject(c);
-            if (i == 2) openHistory(c);
-          },
-          destinations: [
-            NavigationDestination(
-                icon: Icon(Icons.home_outlined, color: p.accent), label: 'Home'),
-            const NavigationDestination(icon: Icon(Icons.edit_outlined), label: 'Practice'),
-            const NavigationDestination(icon: Icon(Icons.history), label: 'History'),
-          ],
-        ),
-      ),
+      bottomNavigationBar: const AppTabs(0),
     );
   }
 }

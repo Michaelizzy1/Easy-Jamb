@@ -6,13 +6,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme/theme.dart';
 import '../../data/providers.dart';
 import '../../data/repositories/attempt_repository.dart';
+import '../home/app_tabs.dart';
 import '../subjects/subject_store.dart';
 import 'progress_panel.dart';
 
-void openHistory(BuildContext context) => Navigator.push(
-      context,
-      MaterialPageRoute<void>(builder: (_) => const HistoryScreen()),
-    );
+void openHistory(BuildContext context) => goToTab(context, 3);
 
 class HistoryScreen extends ConsumerStatefulWidget {
   const HistoryScreen({super.key});
@@ -30,7 +28,8 @@ class _HistoryState extends ConsumerState<HistoryScreen> {
     final p = Palette.of(context);
     return Scaffold(
       backgroundColor: p.bg,
-      appBar: AppBar(backgroundColor: p.bg),
+      appBar: AppBar(backgroundColor: p.bg, automaticallyImplyLeading: false),
+      bottomNavigationBar: const AppTabs(3),
       body: FutureBuilder(
         future: _past,
         builder: (context, snapshot) {
@@ -50,6 +49,14 @@ class _HistoryState extends ConsumerState<HistoryScreen> {
                         ' · Best ${list.map((a) => a.percent).reduce(max)}%',
                 style: TextStyle(color: p.mute)),
             const SizedBox(height: 16),
+            if (list.isNotEmpty) ...[
+              FilledButton.icon(
+                icon: const Icon(Icons.replay),
+                label: const Text('Practise your mistakes'),
+                onPressed: () => goToTab(context, 2),
+              ),
+              const SizedBox(height: 16),
+            ],
             if (list.isNotEmpty) ProgressPanel(list),
             for (final a in list) _card(p, a),
           ]);

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/access/access_service.dart';
 import '../../core/theme/theme.dart';
+import 'calculator.dart';
 import '../../data/database/app_database.dart';
 import '../../data/providers.dart';
 import '../../data/repositories/attempt_repository.dart';
@@ -22,7 +23,16 @@ typedef PracticeConfig = ({
 });
 
 class ExamScreen extends ConsumerStatefulWidget {
-  const ExamScreen({super.key, this.attemptId, this.practice, this.test, this.draft});
+  const ExamScreen(
+      {super.key,
+      this.attemptId,
+      this.practice,
+      this.mistakes,
+      this.test,
+      this.draft});
+
+  /// Set to practise these question ids again.
+  final List<String>? mistakes;
 
   /// Set to resume a saved attempt; null starts a new mock.
   final int? attemptId;
@@ -42,7 +52,6 @@ class _ExamScreenState extends ConsumerState<ExamScreen> {
   final _scroll = ScrollController();
   ExamController? _exam;
   String? _error;
-  bool _armed = false; // Submit needs a second tap
   bool _practice = false;
 
   @override
@@ -70,8 +79,21 @@ class _ExamScreenState extends ConsumerState<ExamScreen> {
       final resumeId = widget.attemptId;
       final setup = widget.practice;
       final premium = await isPremium();
-      _practice = setup != null;
-      if (setup != null) {
+      final mistakes = widget.mistakes;
+      _practice = setup != null || mistakes != null;
+      if (mistakes != null) {
+        paper = await questions.byIds(mistakes);
+        if (paper.isEmpty) {
+          _fail('These questions are no longer available.');
+          return;
+        }
+        if (!mounted) return;
+        endsAt = null;
+        id = await attempts.create(
+            mode: 'practice',
+            subject: paper.first.subject,
+            questions: paper);
+      } else if (setup != null) {
         paper = await questions.practice(
             subject: setup.subject,
             topic: setup.topic,
@@ -211,6 +233,32 @@ class _ExamScreenState extends ConsumerState<ExamScreen> {
     ));
   }
 
+  Future<void> _submit() async {
+    final exam = _exam!;
+    final total = exam.questions.length;
+    final answered = [
+      for (var n = 0; n < total; n++)
+        if (exam.pickedAt(n) != null) n,
+    ].length;
+    final word = _practice ? 'Finish' : 'Submit';
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text('$word now?'),
+        content: Text('You have answered $answered of $total questions.'
+            '${answered < total ? '\n\n${total - answered} left unanswered.' : ''}'),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(c, false),
+              child: const Text('Go back')),
+          FilledButton(
+              onPressed: () => Navigator.pop(c, true), child: Text(word)),
+        ],
+      ),
+    );
+    if (ok == true && mounted) exam.finish();
+  }
+
   Future<void> _quit() async {
     final leave = await showDialog<bool>(
       context: context,
@@ -239,6 +287,53 @@ class _ExamScreenState extends ConsumerState<ExamScreen> {
   String _clock(Duration d) => [d.inHours, d.inMinutes % 60, d.inSeconds % 60]
       .map((n) => '$n'.padLeft(2, '0'))
       .join(':');
+
+  final _calculator = CalculatorState();
+  bool _showCalculator = false;
+
+  /// One tab per subject; tapping it jumps to where the student left off.
+  Widget _subjectTabs(Palette p, ExamController exam) {
+    final positions = <String, List<int>>{};
+    for (var n = 0; n < exam.questions.length; n++) {
+      (positions[exam.questions[n].subject] ??= []).add(n);
+    }
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(children: [
+        for (final entry in positions.entries)
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: ChoiceChip(
+              selectedColor: p.tint,
+              label: Text(
+                  '${subjectNames[entry.key] ?? 'English'} '
+                  '${entry.value.where((n) => exam.pickedAt(n) != null).length}'
+                  '/${entry.value.length}'),
+              selected: exam.current.subject == entry.key,
+              onSelected: (_) {
+                if (exam.current.subject == entry.key) return;
+                // First unanswered question, or the first one if all done.
+                exam.goTo(entry.value.firstWhere(
+                    (n) => exam.pickedAt(n) == null,
+                    orElse: () => entry.value.first));
+              },
+            ),
+          ),
+      ]),
+    );
+  }
+
+  /// True once 70% of the allowed time has been used.
+  bool _runningOut(ExamController exam) {
+    final left = exam.remaining;
+    if (left == null) return false;
+    final minutes = widget.test != null
+        ? widget.test!['minutes'] as int
+        : _practice
+            ? exam.questions.length
+            : 120;
+    return left.inSeconds <= minutes * 60 * 3 ~/ 10;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -286,13 +381,8 @@ class _ExamScreenState extends ConsumerState<ExamScreen> {
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.all(16),
               ),
-              onPressed: () =>
-                  _armed ? exam.finish() : setState(() => _armed = true),
-              child: Text(_armed
-                  ? 'Tap again to submit'
-                  : _practice
-                      ? 'Finish'
-                      : 'Submit'),
+              onPressed: _submit,
+              child: Text(_practice ? 'Finish' : 'Submit'),
             ),
           ),
         ),
@@ -324,14 +414,37 @@ class _ExamScreenState extends ConsumerState<ExamScreen> {
                       : 'Mock exam',
               style: bold),
           Text(exam.remaining == null ? '' : _clock(exam.remaining!),
-              style: TextStyle(color: p.accent, fontWeight: FontWeight.bold)),
+              style: TextStyle(
+                  color: _runningOut(exam) ? Colors.red : p.accent,
+                  fontWeight: FontWeight.bold)),
         ]),
         const SizedBox(height: 16),
-        Text(
-          '${widget.test?['title'] ?? subjectNames[q.subject] ?? 'Use of English'} · '
-          'Question ${i + 1} of ${exam.questions.length}',
-          style: TextStyle(color: p.mute, fontSize: 13),
-        ),
+        if (widget.test == null && !_practice) _subjectTabs(p, exam),
+        Row(children: [
+          Expanded(
+            child: Text(
+              '${widget.test?['title'] ?? subjectNames[q.subject] ?? 'Use of English'} · '
+              'Question ${i + 1} of ${exam.questions.length}',
+              style: TextStyle(color: p.mute, fontSize: 13),
+            ),
+          ),
+          if (_showCalculator)
+            TextButton.icon(
+              style: TextButton.styleFrom(foregroundColor: p.accent),
+              icon: const Icon(Icons.calculate, size: 32),
+              label: const Text('Hide calculator'),
+              onPressed: () => setState(() => _showCalculator = false),
+            )
+          else
+            IconButton(
+              iconSize: 32,
+              color: p.accent,
+              tooltip: 'Calculator',
+              icon: const Icon(Icons.calculate_outlined),
+              onPressed: () => setState(() => _showCalculator = true),
+            ),
+        ]),
+        if (_showCalculator) Calculator(state: _calculator),
         if (q.passage != null)
           Padding(
               padding: const EdgeInsets.only(top: 12),
@@ -349,19 +462,23 @@ class _ExamScreenState extends ConsumerState<ExamScreen> {
               tileColor: revealed && o == q.answerIndex
                   ? Colors.green.withValues(alpha: 0.2)
                   : exam.pickedAt(i) == o
-                      ? p.tint
+                      ? (revealed ? Colors.red.withValues(alpha: 0.15) : p.tint)
                       : p.card,
               trailing: !revealed
                   ? null
                   : o == q.answerIndex
                       ? const Icon(Icons.check, color: Colors.green)
                       : exam.pickedAt(i) == o
-                          ? Icon(Icons.close, color: p.accent)
+                          ? const Icon(Icons.close, color: Colors.red)
                           : null,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(14),
                 side: BorderSide(
-                    color: exam.pickedAt(i) == o ? p.accent : p.line),
+                    color: exam.pickedAt(i) != o
+                        ? p.line
+                        : revealed && o != q.answerIndex
+                            ? Colors.red
+                            : p.accent),
               ),
               onTap: () => exam.select(o),
             ),
