@@ -138,6 +138,46 @@ Future<void> startMock(BuildContext context) async {
   }
 }
 
+/// Gold label shown only to activated students.
+class PremiumBadge extends StatefulWidget {
+  const PremiumBadge({super.key});
+
+  @override
+  State<PremiumBadge> createState() => _PremiumBadgeState();
+}
+
+class _PremiumBadgeState extends State<PremiumBadge> {
+  @override
+  void initState() {
+    super.initState();
+    isPremium();
+  }
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder(
+        valueListenable: premiumNow,
+        builder: (context, premium, _) {
+          if (!premium) return const SizedBox.shrink();
+          return Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF2C14E),
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: const Row(mainAxisSize: MainAxisSize.min, children: [
+              Icon(Icons.workspace_premium, size: 16, color: Color(0xFF3D2B00)),
+              SizedBox(width: 4),
+              Text('Premium',
+                  style: TextStyle(
+                      color: Color(0xFF3D2B00),
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold)),
+            ]),
+          );
+        },
+      );
+}
+
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -241,8 +281,11 @@ class HomeScreen extends StatelessWidget {
                     onPressed: () => Scaffold.of(c).openDrawer(),
                   ),
                 ),
-                Text('Easy Jamb · Works offline',
-                    style: TextStyle(color: p.mute, fontSize: 13)),
+                Expanded(
+                  child: Text('Easy Jamb · Works offline',
+                      style: TextStyle(color: p.mute, fontSize: 13)),
+                ),
+                const PremiumBadge(),
               ]),
               const SizedBox(height: 12),
               Text('Ready to practise?', style: serif(28, p.ink)),

@@ -20,11 +20,16 @@ Future<void> openPremium(BuildContext context) => Navigator.push(
 /// Use this wherever a feature should be for premium students only.
 Future<bool> isPremium() async {
   final prefs = SharedPreferencesAsync();
-  if (await prefs.getBool('premium_revoked') ?? false) return false;
+  final revoked = await prefs.getBool('premium_revoked') ?? false;
   final id = await prefs.getString('device_id');
   final code = await prefs.getString('activation_code');
-  return id != null && code == activationCode(id);
+  final active = !revoked && id != null && code == activationCode(id);
+  premiumNow.value = active; // updates the Home badge
+  return active;
 }
+
+/// The result of the latest premium check.
+final premiumNow = ValueNotifier(false);
 
 class PremiumScreen extends StatefulWidget {
   const PremiumScreen({super.key});

@@ -9,6 +9,7 @@ import '../../core/access/access_service.dart';
 import '../../core/config/env.dart';
 import '../../core/config/remote_config.dart';
 import '../database/app_database.dart';
+import '../../features/premium/premium_screen.dart';
 
 Future<String> _get(Uri uri, [Map<String, String>? headers]) async {
   final response = await http.get(uri, headers: headers).timeout(const Duration(seconds: 30));
@@ -37,6 +38,7 @@ Future<void> syncActivation() async {
     final data = jsonDecode(await _get(apiUri('activation/', {'device_id': id})))
         as Map<String, dynamic>;
     await prefs.setBool('premium_revoked', data['revoked'] as bool);
+    await isPremium(); // refresh the badge
   } catch (e) {
     debugPrint('Activation check failed: $e');
   }
