@@ -39,7 +39,7 @@ class AboutScreen extends StatelessWidget {
       appBar: AppBar(backgroundColor: p.bg),
       body: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 420),
+          constraints: const BoxConstraints(maxWidth: pageWidth),
           child: ListView(padding: const EdgeInsets.all(20), children: [
             Text('About us', style: serif(28, p.ink)),
             Text('Version 1.0', style: TextStyle(color: p.mute, fontSize: 13)),

@@ -48,7 +48,7 @@ class _MistakesState extends ConsumerState<MistakesScreen> {
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 420),
+            constraints: const BoxConstraints(maxWidth: pageWidth),
             child: ListView(padding: const EdgeInsets.all(20), children: [
               Text('Practise your mistakes', style: serif(28, p.ink)),
               Text('Get a question right and it leaves this list.',

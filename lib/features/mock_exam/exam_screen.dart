@@ -364,7 +364,7 @@ class _ExamScreenState extends ConsumerState<ExamScreen> {
         body: SafeArea(
           child: Center(
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 420),
+              constraints: const BoxConstraints(maxWidth: pageWidth),
               child: ListenableBuilder(
                 listenable: exam,
                 builder: (context, _) => _paper(p, exam),
@@ -444,7 +444,14 @@ class _ExamScreenState extends ConsumerState<ExamScreen> {
               onPressed: () => setState(() => _showCalculator = true),
             ),
         ]),
-        if (_showCalculator) Calculator(state: _calculator),
+        if (_showCalculator)
+          Align(
+            alignment: Alignment.centerRight,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 360),
+              child: Calculator(state: _calculator),
+            ),
+          ),
         if (q.passage != null)
           Padding(
               padding: const EdgeInsets.only(top: 12),

@@ -53,7 +53,7 @@ class _ResultScreenState extends State<ResultScreen> {
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 420),
+            constraints: const BoxConstraints(maxWidth: pageWidth),
             child: ListView.builder(
               padding: const EdgeInsets.all(20),
               itemCount: shown.length + 1,

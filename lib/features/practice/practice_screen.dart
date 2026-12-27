@@ -19,7 +19,7 @@ class PracticeScreen extends StatelessWidget {
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 420),
+            constraints: const BoxConstraints(maxWidth: pageWidth),
             child: ListView(padding: const EdgeInsets.all(20), children: [
               Text('Practice', style: serif(28, p.ink)),
               Text('Choose a subject', style: TextStyle(color: p.mute)),
@@ -30,7 +30,12 @@ class PracticeScreen extends StatelessWidget {
                 builder: (context, _, _) => FutureBuilder(
                   future: SubjectStore.load(),
                   builder: (context, snapshot) => Column(children: [
-                    for (final s in ['english', ...?snapshot.data])
+                    // The student's own subjects first, then the rest.
+                    for (final s in <String>{
+                      'english',
+                      ...?snapshot.data,
+                      ...subjectNames.keys,
+                    })
                       Padding(
                         padding: const EdgeInsets.only(bottom: 10),
                         child: Panel(
@@ -48,11 +53,6 @@ class PracticeScreen extends StatelessWidget {
                       ),
                   ]),
                 ),
-              ),
-              TextButton(
-                style: TextButton.styleFrom(foregroundColor: p.accent),
-                onPressed: () => pickSubject(context),
-                child: const Text('See all subjects'),
               ),
             ]),
           ),
