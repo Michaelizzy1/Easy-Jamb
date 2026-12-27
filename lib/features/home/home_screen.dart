@@ -231,7 +231,7 @@ class HomeScreen extends StatelessWidget {
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 420),
+            constraints: const BoxConstraints(maxWidth: pageWidth),
             child: ListView(padding: const EdgeInsets.all(20), children: [
               Row(children: [
                 Builder(
@@ -297,7 +297,7 @@ class HomeScreen extends StatelessWidget {
                 alignment: Alignment.centerRight,
                 child: TextButton(
                   style: TextButton.styleFrom(foregroundColor: p.accent),
-                  onPressed: () => pickSubject(context),
+                  onPressed: () => goToTab(context, 1),
                   child: const Text('See all subjects'),
                 ),
               ),
