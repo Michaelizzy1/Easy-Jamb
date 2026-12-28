@@ -152,7 +152,10 @@ List<Question> testQuestions(Json test) => [
           subject: '',
           topic: '',
           prompt: q['question'] as String,
-          options: (q['options'] as List).cast<String>(),
+          options: (q['options'] as List)
+              .whereType<String>()
+              .where((o) => o.trim().isNotEmpty)
+              .toList(),
           answerIndex: -1, // only the server knows the answer
           explanation: '',
         ),

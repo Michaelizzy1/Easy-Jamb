@@ -467,7 +467,7 @@ class _ExamScreenState extends ConsumerState<ExamScreen> {
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: ListTile(
-              title: Text('${'ABCD'[o]}.  ${q.options[o]}',
+              title: Text('${'ABCDE'[o]}.  ${q.options[o]}',
                   style: const TextStyle(fontWeight: FontWeight.w600)),
               tileColor: revealed && o == q.answerIndex
                   ? Colors.green.withValues(alpha: 0.2)

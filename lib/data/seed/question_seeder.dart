@@ -46,7 +46,10 @@ class QuestionSeeder {
           passage: Value(passages[passageId] as String?),
           image: Value(q['image'] as String?),
           prompt: q['question'] as String,
-          options: (q['options'] as List).cast<String>(),
+          options: (q['options'] as List)
+              .whereType<String>()
+              .where((o) => o.trim().isNotEmpty)
+              .toList(),
           answerIndex: q['answerIndex'] as int,
           explanation: q['explanation'] as String,
         ));
