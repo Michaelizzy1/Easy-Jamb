@@ -78,6 +78,7 @@ Future<void> syncQuestions(AppDatabase db) async {
           options: (q['options'] as List).cast<String>(),
           answerIndex: q['answerIndex'] as int,
           explanation: q['explanation'] as String,
+          image: Value(q['image'] as String?),
         ),
     ];
     await db.batch(

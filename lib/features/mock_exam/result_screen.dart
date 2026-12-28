@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/theme.dart';
 import '../../data/database/app_database.dart';
 import '../subjects/subject_store.dart';
+import 'question_image.dart';
 
 class ResultScreen extends StatefulWidget {
   const ResultScreen({
@@ -141,6 +142,8 @@ class _ResultScreenState extends State<ResultScreen> {
         Text('${i + 1}. ${q.prompt}',
             style: const TextStyle(fontWeight: FontWeight.bold)),
         const SizedBox(height: 6),
+        if (q.image?.startsWith('data:') ?? false)
+          QuestionImage(q.image!, key: ValueKey(q.id)),
         Text('Your answer: ${pick == null ? 'Skipped' : q.options[pick]}'),
         Text('Correct answer: ${q.options[q.answerIndex]}'),
         const SizedBox(height: 6),

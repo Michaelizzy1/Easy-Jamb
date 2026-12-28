@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/access/access_service.dart';
 import '../../core/theme/theme.dart';
 import 'calculator.dart';
+import 'question_image.dart';
 import '../../data/database/app_database.dart';
 import '../../data/providers.dart';
 import '../../data/repositories/attempt_repository.dart';
@@ -460,6 +461,8 @@ class _ExamScreenState extends ConsumerState<ExamScreen> {
           padding: const EdgeInsets.symmetric(vertical: 12),
           child: Text(q.prompt, style: serif(18, p.ink)),
         ),
+        if (q.image?.startsWith('data:') ?? false)
+          QuestionImage(q.image!, key: ValueKey(q.id)),
         for (var o = 0; o < q.options.length; o++)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
