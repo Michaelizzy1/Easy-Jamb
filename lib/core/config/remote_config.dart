@@ -14,11 +14,11 @@ String _text(String key, String fallback) {
 
 String get price => _config['price'] is int ? '₦${_config['price']}' : '₦0,000';
 String get bankName => _text('bankName', 'Your bank');
-String get accountName => _text('accountName', 'Your account name');
-String get accountNumber => _text('accountNumber', '0000000000');
-String get whatsapp => _text('whatsapp', '2348000000000');
-String get supportPhone => _text('phone', '+2348000000000');
-String get supportEmail => _text('email', 'developer@example.com');
+String get accountName => _text('accountName', 'Israel Eneche Michael');
+String get accountNumber => _text('accountNumber', '8080858399');
+String get whatsapp => _text('whatsapp', '2348080858399');
+String get supportPhone => _text('phone', '+2348080858399');
+String get supportEmail => _text('email', 'michaelizzy2@gmail.com');
 
 void applyConfig(Map<String, dynamic> config) {
   _config = config;

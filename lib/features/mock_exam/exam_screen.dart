@@ -456,10 +456,18 @@ class _ExamScreenState extends ConsumerState<ExamScreen> {
         if (q.passage != null)
           Padding(
               padding: const EdgeInsets.only(top: 12),
-              child: Text(q.passage!)),
+              child: Text(q.passage!,
+                  style: const TextStyle(
+                      fontFamily: 'Manrope', fontSize: 16, height: 1.55))),
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 12),
-          child: Text(q.prompt, style: serif(18, p.ink)),
+          child: Text(q.prompt,
+              style: TextStyle(
+                  fontFamily: 'Manrope',
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                  height: 1.45,
+                  color: p.ink)),
         ),
         if (q.image?.startsWith('data:') ?? false)
           QuestionImage(q.image!, key: ValueKey(q.id)),
@@ -468,7 +476,8 @@ class _ExamScreenState extends ConsumerState<ExamScreen> {
             padding: const EdgeInsets.only(bottom: 8),
             child: ListTile(
               title: Text('${'ABCDE'[o]}.  ${q.options[o]}',
-                  style: const TextStyle(fontWeight: FontWeight.w600)),
+                  style: const TextStyle(
+                      fontFamily: 'Manrope', fontSize: 16, height: 1.4, fontWeight: FontWeight.w700)),
               tileColor: revealed && o == q.answerIndex
                   ? Colors.green.withValues(alpha: 0.2)
                   : exam.pickedAt(i) == o

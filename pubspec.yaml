@@ -71,6 +71,21 @@ flutter:
 
   assets:
     - assets/data/questions/
+    - assets/data/questions/biology/
+    - assets/data/questions/chemistry/
+    - assets/data/questions/english/
+    - assets/data/questions/mathematics/
+    - assets/data/questions/physics/
+    - assets/data/questions/economics/
+    - assets/data/questions/government/
+    - assets/data/questions/literature/
+    - assets/data/questions/accounting/
+    - assets/data/questions/geography/
+    - assets/data/questions/crs/
+    - assets/data/questions/irs/
+    - assets/data/questions/computer/
+    - assets/data/questions/commerce/
+    - assets/data/questions/history/
 
   fonts:
     - family: Fraunces

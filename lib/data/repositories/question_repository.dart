@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/access/access_service.dart';
 import '../database/app_database.dart';
@@ -15,12 +18,12 @@ class QuestionRepository {
     int? year,
     int limit = 20,
     bool premium = false,
+    bool undated = false, // questions with no year: premium mocks only
   }) {
     final query = db.select(db.questions)
       ..where((q) => q.subject.equals(subject) & q.id.isNotIn(removedIds));
-    if (!premium) {
-      query.where((q) => q.year.isNull() | q.year.isIn(freeYears));
-    }
+    if (!undated) query.where((q) => q.year.isNotNull());
+    if (!premium) query.where((q) => q.year.isIn(freeYears));
     if (topic != null) query.where((q) => q.topic.equals(topic));
     if (year != null) query.where((q) => q.year.equals(year));
     query
@@ -36,9 +39,17 @@ class QuestionRepository {
     int otherCount = 40,
     bool premium = false,
   }) async {
-    final paper = await practice(subject: 'english', limit: englishCount, premium: premium);
+    final paper = await practice(
+        subject: 'english',
+        limit: englishCount,
+        premium: premium,
+        undated: premium);
     for (final subject in others) {
-      paper.addAll(await practice(subject: subject, limit: otherCount, premium: premium));
+      paper.addAll(await practice(
+          subject: subject,
+          limit: otherCount,
+          premium: premium,
+          undated: premium));
     }
     return paper;
   }
@@ -68,7 +79,7 @@ class QuestionRepository {
       return [
         for (final q in wrong.values)
           if (!removedIds.contains(q.id) &&
-              (premium || q.year == null || freeYears.contains(q.year)))
+              (premium || freeYears.contains(q.year)))
             q,
       ];
     });
@@ -90,13 +101,14 @@ class QuestionRepository {
     final query = db.selectOnly(db.questions, distinct: true)
       ..addColumns([column])
       ..where(db.questions.subject.equals(subject) &
+          db.questions.year.isNotNull() &
           db.questions.id.isNotIn(removedIds))
       ..orderBy([OrderingTerm.asc(column)]);
     final rows = await query.get();
     return rows.map((row) => row.read(column)!).toList();
   }
 
-  /// Newest first. Empty if no question in the subject has a year.
+  /// Newest first, including years the server has that are not on the phone.
   Future<List<int>> years(String subject) async {
     final column = db.questions.year;
     final query = db.selectOnly(db.questions, distinct: true)
@@ -106,6 +118,15 @@ class QuestionRepository {
           db.questions.id.isNotIn(removedIds))
       ..orderBy([OrderingTerm.desc(column)]);
     final rows = await query.get();
-    return rows.map((row) => row.read(column)!).toList();
+    final saved =
+        await SharedPreferencesAsync().getString('server_years');
+    final online = saved == null
+        ? null
+        : (jsonDecode(saved) as Map<String, dynamic>)[subject] as List?;
+    final years = <int>{
+      for (final row in rows) row.read(column)!,
+      ...?online?.cast<int>(),
+    }.toList();
+    return years..sort((a, b) => b.compareTo(a));
   }
 }

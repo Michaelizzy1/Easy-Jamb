@@ -1,10 +1,25 @@
 {
-  "version": 1,
+  "version": 2,
   "subjects": [
-    "english",
-    "mathematics",
-    "physics",
-    "chemistry",
-    "biology"
+    "english_1983",
+    "english_1984",
+    "english_1985",
+    "english_1986",
+    "mathematics_1983",
+    "mathematics_1984",
+    "mathematics_1985",
+    "mathematics_1986",
+    "physics_1983",
+    "physics_1984",
+    "physics_1985",
+    "physics_1986",
+    "chemistry_1983",
+    "chemistry_1984",
+    "chemistry_1985",
+    "chemistry_1986",
+    "biology_2015",
+    "biology_2016",
+    "biology_2019",
+    "biology_2020"
   ]
 }

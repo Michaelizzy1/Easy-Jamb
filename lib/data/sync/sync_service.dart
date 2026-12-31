@@ -93,6 +93,10 @@ Future<void> syncQuestions(AppDatabase db) async {
       ..addAll((data['removed'] as List).cast<String>());
     removedIds = removed;
     await prefs.setStringList('removed_ids', removed.toList());
+    // Years the server has, including ones this phone may not download.
+    if (data['years'] != null) {
+      await prefs.setString('server_years', jsonEncode(data['years']));
+    }
     await prefs.setString('sync_server', apiUrl);
     await prefs.setString('sync_access', access);
     await prefs.setString('sync_since', data['server_time'] as String);
