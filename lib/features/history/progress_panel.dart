@@ -22,6 +22,32 @@ int? readiness(List<AttemptSummary> list) {
   return (sum / weights).round();
 }
 
+/// A practice question is worth 2.5 marks, so 40 questions are out of 100.
+const marksPerQuestion = 2.5;
+
+/// All marks won over all marks possible, shown out of 400. A mock is out of
+/// 400. With no mock and under 400 marks of practice, the real marks are shown.
+/// Null if there is nothing to average.
+({int score, int outOf})? averageScore(List<AttemptSummary> list) {
+  var won = 0.0, possible = 0.0;
+  var hasMock = false;
+  for (final a in list) {
+    if (a.attempt.mode == 'mock') {
+      hasMock = true;
+      won += a.mockScore;
+      possible += 400;
+    } else if (a.attempt.mode == 'practice') {
+      won += a.correct * marksPerQuestion;
+      possible += a.total * marksPerQuestion;
+    }
+  }
+  if (possible == 0) return null;
+  if (!hasMock && possible < 400) {
+    return (score: won.round(), outOf: possible.round());
+  }
+  return (score: (won * 400 / possible).round(), outOf: 400);
+}
+
 class ProgressPanel extends StatelessWidget {
   const ProgressPanel(this.list, {super.key});
 
@@ -45,14 +71,11 @@ class ProgressPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = Palette.of(context);
     final ready = readiness(list);
-    final scores = list
-        .where((a) => a.attempt.mode == 'mock')
-        .map((a) => a.mockScore)
-        .toList();
-    final mocks = scores.length;
-    final average = mocks == 0
-        ? null
-        : (scores.reduce((a, b) => a + b) / mocks).round();
+    final mocks = list.where((a) => a.attempt.mode == 'mock').length;
+    final practised = list
+        .where((a) => a.attempt.mode == 'practice')
+        .fold(0, (n, a) => n + a.total);
+    final average = averageScore(list);
     // Oldest on the left.
     final points = list.take(15).map(_percent).toList().reversed.toList();
     final note = TextStyle(color: p.mute, fontSize: 13);
@@ -77,10 +100,13 @@ class ProgressPanel extends StatelessWidget {
         const Text('Average score',
             style: TextStyle(fontWeight: FontWeight.bold)),
         if (average == null)
-          Text('Finish a mock exam to see your average.', style: note)
+          Text('Finish a mock exam or practice to see your average.',
+              style: note)
         else ...[
-          Text('$average/400', style: serif(40, p.accent)),
-          Text('From $mocks mock ${mocks == 1 ? 'exam' : 'exams'} in this app.',
+          Text('${average.score}/${average.outOf}', style: serif(40, p.accent)),
+          Text(
+              'From $mocks mock ${mocks == 1 ? 'exam' : 'exams'} and '
+              '$practised practice ${practised == 1 ? 'question' : 'questions'}.',
               style: note),
         ],
       ]),

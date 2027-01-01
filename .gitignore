@@ -50,3 +50,5 @@ app.*.map.json
 # Holds the activation secret
 /config/*.json
 /assets/
+*.jks
+*.keystore
