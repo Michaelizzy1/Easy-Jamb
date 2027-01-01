@@ -52,3 +52,4 @@ app.*.map.json
 /assets/
 *.jks
 *.keystore
+/upload.jks/
