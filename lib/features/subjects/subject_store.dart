@@ -16,7 +16,7 @@ const subjectNames = <String, String>{
   'crs': 'CRS',
   'irs': 'IRS',
   'computer': 'Computer Studies',
-  'history': 'History',
+  'history': 'history',
 };
 
 /// The three subjects taken alongside English.

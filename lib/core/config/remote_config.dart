@@ -12,8 +12,8 @@ String _text(String key, String fallback) {
   return value is String && value.isNotEmpty ? value : fallback;
 }
 
-String get price => _config['price'] is int ? '₦${_config['price']}' : '₦0,000';
-String get bankName => _text('bankName', 'Your bank');
+String get price => _config['price'] is int ? '₦${_config['price']}' : '₦2,000';
+String get bankName => _text('bankName', 'Palmpay');
 String get accountName => _text('accountName', 'Israel Eneche Michael');
 String get accountNumber => _text('accountNumber', '8080858399');
 String get whatsapp => _text('whatsapp', '2348080858399');
